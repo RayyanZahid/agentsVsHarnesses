@@ -423,17 +423,132 @@
     max-width: 1300px;
   }
 
-  /* ====== ANIMATIONS ====== */
+  /* ====== KEYFRAME ANIMATIONS ====== */
+
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  @keyframes glowPulse {
-    0%, 100% { box-shadow: 0 0 20px rgba(255, 140, 56, 0.1); }
-    50% { box-shadow: 0 0 30px rgba(255, 140, 56, 0.2); }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-80px); }
+    to { opacity: 1; transform: translateX(0); }
   }
 
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(80px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    80% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes flipInX {
+    from { opacity: 0; transform: perspective(600px) rotateX(90deg); }
+    to { opacity: 1; transform: perspective(600px) rotateX(0deg); }
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.1); }
+    66% { transform: translate(-20px, -20px) scale(0.95); }
+  }
+
+  @keyframes floatOrb2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-25px, -30px) scale(1.05); }
+    66% { transform: translate(20px, 15px) scale(0.9); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 8px rgba(255, 140, 56, 0.3); }
+    50% { box-shadow: 0 0 24px rgba(255, 140, 56, 0.8), 0 0 48px rgba(255, 140, 56, 0.4); }
+  }
+
+  @keyframes scanLine {
+    0% { top: -2px; opacity: 1; }
+    100% { top: 100%; opacity: 0.3; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes drawDown {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.15); }
+    75% { transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes accentGrow {
+    from { width: 0; }
+    to { width: 80px; }
+  }
+
+  @keyframes arrowPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  @keyframes progressShimmer {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  @keyframes nodeHighlight {
+    0% { box-shadow: 0 0 0 rgba(255, 140, 56, 0); border-color: rgba(255,255,255,0.12); }
+    50% { box-shadow: 0 0 25px rgba(255, 140, 56, 0.9), 0 0 50px rgba(255, 140, 56, 0.4); border-color: var(--accent-orange); }
+    100% { box-shadow: 0 0 0 rgba(255, 140, 56, 0); border-color: rgba(255,255,255,0.12); }
+  }
+
+  @keyframes typeIn {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ====== ANIMATION UTILITY CLASSES ====== */
+
+  .anim-fade-up,
+  .anim-slide-left,
+  .anim-slide-right,
+  .anim-pop,
+  .anim-flip,
+  .anim-bounce,
+  .anim-draw-down {
+    opacity: 0;
+  }
+
+  .anim-draw-down { transform-origin: top; }
+
+  .slide.active .anim-fade-up { animation: fadeInUp 0.6s ease forwards; }
+  .slide.active .anim-slide-left { animation: slideInLeft 0.7s ease-out forwards; }
+  .slide.active .anim-slide-right { animation: slideInRight 0.7s ease-out forwards; }
+  .slide.active .anim-pop { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  .slide.active .anim-flip { animation: flipInX 0.6s ease forwards; }
+  .slide.active .anim-bounce { animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  .slide.active .anim-draw-down { animation: drawDown 0.5s ease forwards; }
+
+  /* Default heading/subtitle animations */
   .slide.active h1,
   .slide.active h2,
   .slide.active .subtitle,
@@ -441,25 +556,156 @@
     animation: fadeInUp 0.5s ease forwards;
   }
 
-  .slide.active .card {
-    animation: fadeInUp 0.5s ease forwards;
-    opacity: 0;
+  /* h2 accent bar grows on active */
+  .slide.active h2::after {
+    animation: accentGrow 0.8s ease-out forwards;
+    width: 0;
   }
 
-  .slide.active .card:nth-child(1) { animation-delay: 0.08s; }
-  .slide.active .card:nth-child(2) { animation-delay: 0.16s; }
-  .slide.active .card:nth-child(3) { animation-delay: 0.24s; }
-  .slide.active .card:nth-child(4) { animation-delay: 0.32s; }
-  .slide.active .card:nth-child(5) { animation-delay: 0.40s; }
-  .slide.active .card:nth-child(6) { animation-delay: 0.48s; }
+  /* ====== STAGGER DELAYS ====== */
+  .delay-1 { animation-delay: 0.1s !important; }
+  .delay-2 { animation-delay: 0.2s !important; }
+  .delay-3 { animation-delay: 0.3s !important; }
+  .delay-4 { animation-delay: 0.4s !important; }
+  .delay-5 { animation-delay: 0.5s !important; }
+  .delay-6 { animation-delay: 0.6s !important; }
+  .delay-7 { animation-delay: 0.7s !important; }
+  .delay-8 { animation-delay: 0.8s !important; }
+  .delay-9 { animation-delay: 0.9s !important; }
+  .delay-10 { animation-delay: 1.0s !important; }
+  .delay-11 { animation-delay: 1.1s !important; }
+  .delay-12 { animation-delay: 1.2s !important; }
 
-  /* Title slide special glow */
-  .slide:first-child h1 {
-    background: linear-gradient(135deg, #ffffff 0%, var(--accent-orange) 100%);
+  /* ====== TITLE SLIDE EFFECTS ====== */
+  .title-slide .animated-title {
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent-orange) 40%, var(--accent-blue) 70%, #ffffff 100%);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    animation: gradientShift 4s linear infinite;
   }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 140, 56, 0.15), transparent 70%);
+    top: -100px;
+    right: -100px;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.12), transparent 70%);
+    bottom: -80px;
+    left: -80px;
+    animation: floatOrb2 12s ease-in-out infinite;
+  }
+
+  /* ====== FLOW NODE ACTIVE STATE ====== */
+  .flow-node {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .flow-node.node-active {
+    box-shadow: 0 0 25px rgba(255, 140, 56, 0.9), 0 0 50px rgba(255, 140, 56, 0.4);
+    border-color: var(--accent-orange);
+    transform: scale(1.08);
+    color: var(--accent-orange);
+  }
+
+  .flow-arrow {
+    animation: arrowPulse 1.5s ease-in-out infinite;
+  }
+
+  /* ====== CODE LINE REVEAL ====== */
+  .code-line {
+    display: block;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .code-line-visible {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+    box-shadow: 0 0 10px var(--accent-green), 0 0 20px var(--accent-green);
+    pointer-events: none;
+    animation: scanLine 2s linear forwards;
+    z-index: 10;
+  }
+
+  pre { position: relative; overflow: hidden; }
+
+  /* ====== TREE ANIMATION (Subagents) ====== */
+  .tree-parent { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .tree-parent-visible { opacity: 1 !important; transform: scale(1) !important; }
+  .tree-arrows { transition: opacity 0.4s ease; }
+  .tree-children .card { opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease; }
+  .tree-children-visible .card { opacity: 1; transform: translateY(0); }
+  .tree-children-visible .card:nth-child(1) { transition-delay: 0s; }
+  .tree-children-visible .card:nth-child(2) { transition-delay: 0.15s; }
+  .tree-children-visible .card:nth-child(3) { transition-delay: 0.3s; }
+
+  /* ====== ARCHITECTURE BUILD-UP ====== */
+  .arch-outer, .arch-agent, .arch-badges, .arch-subagents, .arch-components {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .arch-visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+  /* ====== PROGRESS BAR SHIMMER ====== */
+  .progress-fill {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: progressShimmer 3s linear infinite;
+  }
+
+  /* ====== CARD HOVER ENHANCED ====== */
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 140, 56, 0.08);
+  }
+
+  /* ====== BADGE BOUNCE ON APPEAR ====== */
+  .slide.active .badge {
+    animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+  }
+
+  .slide.active .badge.delay-1 { animation-delay: 0.1s; }
 
   /* ====== LINKS ====== */
   a { color: var(--accent-orange); text-decoration: none; font-weight: 600; }
@@ -537,8 +783,10 @@
   <div class="slides">
 
     <!-- SLIDE 1: Title -->
-    <section class="slide">
-      <h1>Harnesses vs Agents</h1>
+    <section class="slide title-slide">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <h1 class="animated-title">Harnesses vs Agents</h1>
       <div class="subtitle">Understanding the Claude Code Architecture</div>
       <p class="tagline">How the execution engine powers intelligent agents</p>
       <div class="bottom-note">Claude Agent SDK | 2026</div>
@@ -548,16 +796,16 @@
     <section class="slide">
       <h2>Two Core Concepts</h2>
       <div class="two-column">
-        <div class="card orange-border">
+        <div class="card orange-border anim-slide-left delay-2">
           <h3>Harness <span class="badge orange">Infrastructure</span></h3>
           <p>The execution framework that manages the entire agent lifecycle — the agentic loop, sessions, tools, hooks, and permissions.</p>
         </div>
-        <div class="card blue-border">
+        <div class="card blue-border anim-slide-right delay-2">
           <h3>Agent <span class="badge blue">Intelligence</span></h3>
           <p>A configured Claude instance with a specific system prompt, tool set, permissions, and behavioral constraints.</p>
         </div>
       </div>
-      <div class="card callout">
+      <div class="card callout anim-fade-up delay-5">
         <p><strong>Harness</strong> = Car engine + chassis &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Agent</strong> = Driver + route</p>
       </div>
     </section>
@@ -567,30 +815,30 @@
       <h2>What is a Harness?</h2>
       <div class="subtitle">The execution engine behind every Claude interaction</div>
       <div class="three-column" style="margin-bottom: 2rem;">
-        <div class="card orange-border">
+        <div class="card orange-border anim-pop delay-2">
           <h4>Agentic Loop</h4>
           <p>Manages the prompt, reason, act, observe cycle</p>
         </div>
-        <div class="card orange-border">
+        <div class="card orange-border anim-pop delay-3">
           <h4>Session Management</h4>
           <p>Persists conversations to disk, supports resume</p>
         </div>
-        <div class="card orange-border">
+        <div class="card orange-border anim-pop delay-4">
           <h4>Tool Orchestration</h4>
           <p>Registers, validates, and executes tool calls</p>
         </div>
       </div>
       <div class="two-column">
-        <div class="card orange-border">
+        <div class="card orange-border anim-pop delay-5">
           <h4>Hook System</h4>
           <p>Fires events at lifecycle points (PreToolUse, PostToolUse, etc.)</p>
         </div>
-        <div class="card orange-border">
+        <div class="card orange-border anim-pop delay-6">
           <h4>Configuration</h4>
           <p>Loads settings from user, project, and local scopes</p>
         </div>
       </div>
-      <div class="card callout">
+      <div class="card callout anim-fade-up delay-8">
         <p>You don't build harnesses from scratch — you <strong>configure and extend</strong> the existing one.</p>
       </div>
     </section>
@@ -600,11 +848,12 @@
       <h2>What is an Agent?</h2>
       <p class="subtitle">A configured Claude instance with specific capabilities</p>
       <ul class="icon-list" style="margin-bottom: 1.5rem;">
-        <li>System prompt defining behavior</li>
-        <li>Assigned tool set (Read, Edit, Bash, etc.)</li>
-        <li>Permission constraints</li>
-        <li>Can spawn <strong>subagents</strong> for delegation</li>
+        <li class="anim-fade-up delay-2">System prompt defining behavior</li>
+        <li class="anim-fade-up delay-3">Assigned tool set (Read, Edit, Bash, etc.)</li>
+        <li class="anim-fade-up delay-4">Permission constraints</li>
+        <li class="anim-fade-up delay-5">Can spawn <strong>subagents</strong> for delegation</li>
       </ul>
+      <div class="anim-fade-up delay-6">
       <pre><code class="language-python">AgentDefinition(
     name="code-reviewer",
     description="Reviews code for bugs and style issues",
@@ -612,12 +861,13 @@
     prompt="You are a senior code reviewer. Analyze code quality...",
     model="opus"
 )</code></pre>
+      </div>
     </section>
 
     <!-- SLIDE 5: Comparison -->
     <section class="slide">
       <h2>Harness vs Agent</h2>
-      <table class="comparison-table">
+      <table class="comparison-table anim-table">
         <thead>
           <tr>
             <th>Aspect</th>
@@ -661,7 +911,7 @@
     </section>
 
     <!-- SLIDE 6: The Agentic Loop -->
-    <section class="slide">
+    <section class="slide" id="agentic-loop">
       <h2>The Agentic Loop</h2>
       <p class="subtitle">The core execution cycle that powers everything</p>
       <div class="flow-diagram">
@@ -679,7 +929,7 @@
         <div class="flow-arrow"></div>
         <div class="flow-node">Done <em>or</em> Loop</div>
       </div>
-      <p style="margin-top:2rem; font-size:1.2rem; text-align:center; color: var(--text-secondary);">Hooks fire at <strong style="color: var(--accent-purple);">PreToolUse</strong> and <strong style="color: var(--accent-purple);">PostToolUse</strong> within each iteration</p>
+      <p class="anim-fade-up delay-4" style="margin-top:2rem; font-size:1.2rem; text-align:center; color: var(--text-secondary);">Hooks fire at <strong style="color: var(--accent-purple);">PreToolUse</strong> and <strong style="color: var(--accent-purple);">PostToolUse</strong> within each iteration</p>
     </section>
 
     <!-- SLIDE 7: Built-in Components -->
@@ -687,7 +937,7 @@
       <h2>Built-in Components</h2>
       <p class="subtitle">What ships out of the box</p>
       <div class="three-column">
-        <div class="card green-border">
+        <div class="card green-border anim-slide-left delay-2">
           <h3>Tools <span class="badge green">Built-in</span></h3>
           <ul>
             <li>Read</li>
@@ -702,7 +952,7 @@
             <li>AskUserQuestion</li>
           </ul>
         </div>
-        <div class="card orange-border">
+        <div class="card orange-border anim-fade-up delay-3">
           <h3>Permissions <span class="badge orange">Security</span></h3>
           <ul>
             <li>default</li>
@@ -712,7 +962,7 @@
             <li>dontAsk</li>
           </ul>
         </div>
-        <div class="card purple-border">
+        <div class="card purple-border anim-slide-right delay-4">
           <h3>Hook Events <span class="badge purple">Lifecycle</span></h3>
           <ul>
             <li>PreToolUse</li>
@@ -730,8 +980,9 @@
     <!-- SLIDE 8: Custom MCP Tools -->
     <section class="slide">
       <h2>Custom MCP Tools</h2>
-      <span class="badge green" style="font-size: 1rem;">Component #1</span>
+      <span class="badge green anim-pop delay-1" style="font-size: 1rem;">Component #1</span>
       <p class="subtitle" style="margin-top: 0.8rem;">MCP servers expose custom tools to the harness</p>
+      <div class="anim-fade-up delay-3">
       <pre><code class="language-python">from claude_code_sdk import create_sdk_mcp_server
 
 server = create_sdk_mcp_server()
@@ -745,7 +996,8 @@ def query_database(sql: str) -> str:
 def deploy_staging(branch: str) -> str:
     """Deploy a branch to staging."""
     return run_deploy(branch, env="staging")</code></pre>
-      <div class="card callout" style="margin-top: 1.5rem;">
+      </div>
+      <div class="card callout anim-fade-up delay-5" style="margin-top: 1.5rem;">
         <p>Tools appear in Claude's tool list <strong>automatically</strong>. The harness handles invocation.</p>
       </div>
     </section>
@@ -753,8 +1005,9 @@ def deploy_staging(branch: str) -> str:
     <!-- SLIDE 9: Custom Hooks -->
     <section class="slide">
       <h2>Custom Hooks</h2>
-      <span class="badge purple" style="font-size: 1rem;">Component #2</span>
+      <span class="badge purple anim-pop delay-1" style="font-size: 1rem;">Component #2</span>
       <p class="subtitle" style="margin-top: 0.8rem;">Intercept lifecycle events for validation, logging, or transformation</p>
+      <div class="anim-fade-up delay-3">
       <pre><code class="language-json">{
   "hooks": {
     "PreToolUse": [{
@@ -767,7 +1020,8 @@ def deploy_staging(branch: str) -> str:
     }]
   }
 }</code></pre>
-      <div class="badge-row">
+      </div>
+      <div class="badge-row anim-fade-up delay-5">
         <span class="badge purple">PreToolUse</span>
         <span class="badge purple">PostToolUse</span>
         <span class="badge purple">SessionStart</span>
@@ -777,7 +1031,7 @@ def deploy_staging(branch: str) -> str:
     </section>
 
     <!-- SLIDE 10: Custom Subagents -->
-    <section class="slide">
+    <section class="slide" id="subagent-slide">
       <span class="badge blue" style="font-size: 1rem;">Component #3</span>
       <h2>Custom Subagents</h2>
       <p>Delegate specialized tasks to focused agent configurations</p>
@@ -791,9 +1045,9 @@ def deploy_staging(branch: str) -> str:
     model="sonnet"
 )</code></pre>
       <div style="text-align:center; margin-top:2rem;">
-        <div class="card purple-border" style="display:inline-block; padding:0.9rem 2.5rem; font-weight:bold; font-size:1.25rem;">Main Agent</div>
-        <div style="font-size:2.5rem; margin:0.6rem 0; color: var(--accent-orange);">&#8595;&nbsp;&nbsp;&nbsp;&#8595;&nbsp;&nbsp;&nbsp;&#8595;</div>
-        <div class="three-column" style="margin-top:0.5rem;">
+        <div class="card purple-border tree-parent" style="display:inline-block; padding:0.9rem 2.5rem; font-weight:bold; font-size:1.25rem; opacity:0;">Main Agent</div>
+        <div class="tree-arrows" style="font-size:2.5rem; margin:0.6rem 0; color: var(--accent-orange); opacity:0;">&#8595;&nbsp;&nbsp;&nbsp;&#8595;&nbsp;&nbsp;&nbsp;&#8595;</div>
+        <div class="three-column tree-children" style="margin-top:0.5rem; opacity:0;">
           <div class="card blue-border" style="text-align:center; font-weight: 600; font-size: 1.1rem;">Security Auditor</div>
           <div class="card green-border" style="text-align:center; font-weight: 600; font-size: 1.1rem;">Test Writer</div>
           <div class="card orange-border" style="text-align:center; font-weight: 600; font-size: 1.1rem;">Doc Generator</div>
@@ -803,9 +1057,10 @@ def deploy_staging(branch: str) -> str:
 
     <!-- SLIDE 11: Custom Permissions -->
     <section class="slide">
-      <span class="badge orange" style="font-size: 1rem;">Component #4</span>
+      <span class="badge orange anim-pop delay-1" style="font-size: 1rem;">Component #4</span>
       <h2>Custom Permissions</h2>
       <p class="subtitle">Fine-grained control over what tools an agent can use</p>
+      <div class="anim-fade-up delay-3">
       <pre><code class="language-python">def can_use_tool(tool_name, tool_input):
     """Custom permission callback."""
     # Block writes outside project directory
@@ -816,7 +1071,8 @@ def deploy_staging(branch: str) -> str:
     if tool_name in ["Read", "Grep", "Glob"]:
         return True
     return False</code></pre>
-      <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center;">
+      </div>
+      <div class="anim-fade-up delay-5" style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center;">
         <span class="badge">default</span>
         <span class="badge blue">acceptEdits</span>
         <span class="badge orange">bypassPermissions</span>
@@ -827,9 +1083,10 @@ def deploy_staging(branch: str) -> str:
 
     <!-- SLIDE 12: Skills & Commands -->
     <section class="slide">
-      <span class="badge green" style="font-size: 1rem;">Component #5</span>
+      <span class="badge green anim-pop delay-1" style="font-size: 1rem;">Component #5</span>
       <h2>Skills &amp; Commands</h2>
       <p class="subtitle">Markdown files that teach Claude your project and create custom slash commands</p>
+      <div class="anim-fade-up delay-3">
       <pre><code>.claude/
   skills/
     deployment.md       # How to deploy this project
@@ -838,12 +1095,13 @@ def deploy_staging(branch: str) -> str:
   commands/
     /review.md          # Custom /review command
     /deploy.md          # Custom /deploy command</code></pre>
+      </div>
       <div class="two-column" style="margin-top:2rem;">
-        <div class="card blue-border">
+        <div class="card blue-border anim-slide-left delay-5">
           <h4>Skills</h4>
           <p>Auto-loaded into context — Claude learns your project's patterns</p>
         </div>
-        <div class="card green-border">
+        <div class="card green-border anim-slide-right delay-5">
           <h4>Commands</h4>
           <p>User-invocable via <code>/command-name</code> as custom slash commands</p>
         </div>
@@ -851,20 +1109,20 @@ def deploy_staging(branch: str) -> str:
     </section>
 
     <!-- SLIDE 13: Architecture Overview -->
-    <section class="slide">
+    <section class="slide" id="architecture-slide">
       <h2>Full Architecture</h2>
       <p class="subtitle">How all the pieces fit together</p>
       <div class="architecture-diagram">
-        <div class="card purple-border" style="padding: 2rem;">
+        <div class="card purple-border arch-outer" style="padding: 2rem; opacity:0;">
           <div class="badge purple" style="margin-bottom: 1.2rem; font-size: 1rem;">HARNESS &mdash; Execution Engine</div>
-          <div class="card blue-border" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+          <div class="card blue-border arch-agent" style="padding: 1.5rem; margin-bottom: 1.5rem; opacity:0;">
             <div class="badge blue" style="margin-bottom: 1rem; font-size: 0.9rem;">Main Agent (Claude)</div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem;">
+            <div class="arch-badges" style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; opacity:0;">
               <span class="badge">System Prompt</span>
               <span class="badge blue">Session (persistent)</span>
               <span class="badge purple">Permissions</span>
             </div>
-            <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+            <div class="arch-subagents" style="display: flex; gap: 1.2rem; flex-wrap: wrap; opacity:0;">
               <div class="card green-border" style="flex: 1; min-width: 220px; padding: 1rem; text-align: center;">
                 <strong style="font-size: 1.05rem;">Subagent: security-auditor</strong>
               </div>
@@ -873,7 +1131,7 @@ def deploy_staging(branch: str) -> str:
               </div>
             </div>
           </div>
-          <div class="three-column">
+          <div class="three-column arch-components" style="opacity:0;">
             <div class="card green-border" style="padding: 1.2rem;">
               <div class="badge green" style="margin-bottom: 0.8rem;">Tools</div>
               <ul class="icon-list">
@@ -906,32 +1164,32 @@ def deploy_staging(branch: str) -> str:
     <section class="slide">
       <h2>Best Practices</h2>
       <div class="best-practices-grid">
-        <div class="card blue-border">
+        <div class="card blue-border anim-pop delay-1">
           <div class="badge blue">Least Privilege</div>
           <p>Give agents only the tools they need. A reviewer doesn't need Write.</p>
         </div>
-        <div class="card purple-border">
+        <div class="card purple-border anim-pop delay-2">
           <div class="badge purple">Hook Validation</div>
           <p>Use PreToolUse hooks to block dangerous operations before execution.</p>
         </div>
-        <div class="card green-border">
+        <div class="card green-border anim-pop delay-3">
           <div class="badge green">Focused Subagents</div>
           <p>Specialized agents outperform generalists. Narrow scope = better results.</p>
         </div>
-        <div class="card orange-border">
+        <div class="card orange-border anim-pop delay-4">
           <div class="badge orange">Skills Over Prompts</div>
           <p>Put reusable knowledge in <code>.claude/skills/</code> — persists across sessions.</p>
         </div>
-        <div class="card blue-border">
+        <div class="card blue-border anim-pop delay-5">
           <div class="badge blue">Config Layering</div>
           <p>Use project config for team, local for personal preferences.</p>
         </div>
-        <div class="card purple-border">
+        <div class="card purple-border anim-pop delay-6">
           <div class="badge purple">Test Permissions</div>
           <p>Verify <code>can_use_tool</code> callbacks with edge cases before deploying.</p>
         </div>
       </div>
-      <div class="card" style="margin-top: 2.5rem; padding: 1.5rem; text-align: center;">
+      <div class="card anim-fade-up delay-8" style="margin-top: 2.5rem; padding: 1.5rem; text-align: center;">
         <h3 style="margin: 0 0 1rem 0;">Learn More</h3>
         <p style="margin: 0.4rem 0; font-size: 1.1rem;"><strong>docs.anthropic.com</strong> &mdash; Agent SDK Documentation</p>
         <p style="margin: 0.4rem 0; font-size: 1.1rem;"><strong>claude.ai/code</strong> &mdash; Claude Code CLI</p>
@@ -941,6 +1199,7 @@ def deploy_staging(branch: str) -> str:
 
   </div>
 
+
   <script>
   document.addEventListener('DOMContentLoaded', () => {
     hljs.highlightAll();
@@ -949,22 +1208,347 @@ def deploy_staging(branch: str) -> str:
     const progressFill = document.querySelector('.progress-fill');
     const slideCounter = document.querySelector('.slide-counter');
     const total = slides.length;
-    let current = 0;
+    let current = -1;
     let wheelTimeout = null;
 
+    /* ========================================
+       STATE TRACKING
+       ======================================== */
+    let agenticLoopTimeout = null;
+    const codeOriginalHTML = new Map();
+
+    /* ========================================
+       CLEANUP — runs when LEAVING a slide
+       ======================================== */
+    function cleanupSlide(n) {
+      if (n < 0 || n >= total) return;
+      const slide = slides[n];
+
+      // Clear agentic loop animation (slide 5)
+      if (n === 5) {
+        if (agenticLoopTimeout !== null) {
+          clearTimeout(agenticLoopTimeout);
+          agenticLoopTimeout = null;
+        }
+        slide.querySelectorAll('.flow-node').forEach(nd => nd.classList.remove('node-active'));
+      }
+
+      // Reset code line reveals so they replay on re-entry
+      slide.querySelectorAll('pre code').forEach(block => {
+        if (codeOriginalHTML.has(block)) {
+          block.innerHTML = codeOriginalHTML.get(block);
+        }
+        const scanLine = block.parentElement.querySelector('.scan-line');
+        if (scanLine) scanLine.remove();
+      });
+
+      // Reset table rows (slide 4)
+      if (n === 4) {
+        slides[4].querySelectorAll('tbody tr').forEach(row => {
+          row.style.opacity = '';
+          row.style.transform = '';
+          row.style.transition = '';
+        });
+      }
+
+      // Reset subagent tree (slide 9)
+      if (n === 9) {
+        const mainCard = slide.querySelector('.card.purple-border');
+        if (mainCard) {
+          mainCard.classList.remove('tree-parent-visible');
+          mainCard.style.opacity = '';
+          mainCard.style.transform = '';
+          mainCard.style.transition = '';
+        }
+        const arrowDiv = [...slide.querySelectorAll('div')].find(d =>
+          d.innerHTML.includes('8595') && d.children.length === 0
+        );
+        if (arrowDiv) { arrowDiv.style.opacity = ''; arrowDiv.style.transition = ''; }
+        slide.querySelectorAll('.three-column .card').forEach(c => {
+          c.style.opacity = ''; c.style.transform = ''; c.style.transition = '';
+        });
+      }
+
+      // Reset architecture (slide 12)
+      if (n === 12) {
+        const diagram = slide.querySelector('.architecture-diagram');
+        if (diagram) {
+          diagram.querySelectorAll('.card, .badge').forEach(el => {
+            el.style.opacity = ''; el.style.transform = ''; el.style.transition = '';
+          });
+        }
+      }
+    }
+
+    /* ========================================
+       ANIMATE SLIDE — runs when ENTERING
+       ======================================== */
+    function animateSlide(n) {
+      const slide = slides[n];
+      if (!slide) return;
+
+      // Force CSS animation replay: remove and re-add .active
+      slide.classList.remove('active');
+      void slide.offsetWidth;
+      slide.classList.add('active');
+
+      // Code line reveal for any slide with pre code
+      animateCodeBlocks(slide);
+
+      // Slide-specific animations
+      if (n === 4) animateTableRows();
+      if (n === 5) animateAgenticLoop();
+      if (n === 9) animateSubagentTree();
+      if (n === 12) animateArchitecture();
+    }
+
+    /* ========================================
+       CODE LINE REVEAL
+       ======================================== */
+    function animateCodeBlocks(slide) {
+      const codeBlocks = slide.querySelectorAll('pre code');
+      codeBlocks.forEach(block => {
+        // Store original highlighted HTML if not yet stored
+        if (!codeOriginalHTML.has(block)) {
+          codeOriginalHTML.set(block, block.innerHTML);
+        }
+
+        const html = codeOriginalHTML.get(block);
+        const lines = html.split('\n');
+
+        // Wrap each line in a span
+        block.innerHTML = lines.map(line =>
+          '<span class="code-line" style="display:block;opacity:0;">' + (line || ' ') + '</span>'
+        ).join('');
+
+        // Add scan-line div
+        const pre = block.parentElement;
+        pre.style.position = 'relative';
+        pre.style.overflow = 'hidden';
+        const scanLine = document.createElement('div');
+        scanLine.className = 'scan-line';
+        scanLine.style.cssText = 'position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,140,56,0.6),transparent);pointer-events:none;top:0;opacity:0;transition:opacity 0.2s;z-index:10;';
+        pre.appendChild(scanLine);
+
+        // Stagger reveal each line
+        const codeLines = block.querySelectorAll('.code-line');
+        const lineHeight = block.scrollHeight / Math.max(codeLines.length, 1);
+        scanLine.style.opacity = '1';
+
+        codeLines.forEach((cl, i) => {
+          setTimeout(() => {
+            cl.style.transition = 'opacity 0.25s ease';
+            cl.style.opacity = '1';
+            cl.classList.add('code-line-visible');
+            scanLine.style.top = (i * lineHeight) + 'px';
+            if (i === codeLines.length - 1) {
+              setTimeout(() => { scanLine.style.opacity = '0'; }, 200);
+            }
+          }, i * 60);
+        });
+      });
+    }
+
+    /* ========================================
+       AGENTIC LOOP — Slide 5
+       ======================================== */
+    function animateAgenticLoop() {
+      // Clear any existing
+      if (agenticLoopTimeout !== null) {
+        clearTimeout(agenticLoopTimeout);
+        agenticLoopTimeout = null;
+      }
+
+      const flowNodes = slides[5].querySelectorAll('.flow-node');
+      if (flowNodes.length === 0) return;
+
+      let idx = 0;
+
+      function highlightNext() {
+        flowNodes.forEach(nd => nd.classList.remove('node-active'));
+        flowNodes[idx].classList.add('node-active');
+        idx++;
+        if (idx < flowNodes.length) {
+          agenticLoopTimeout = setTimeout(highlightNext, 500);
+        } else {
+          // After last node, pause 800ms then restart from first
+          agenticLoopTimeout = setTimeout(() => {
+            flowNodes.forEach(nd => nd.classList.remove('node-active'));
+            idx = 0;
+            agenticLoopTimeout = setTimeout(highlightNext, 300);
+          }, 800);
+        }
+      }
+
+      highlightNext();
+    }
+
+    /* ========================================
+       TABLE ROW ANIMATION — Slide 4
+       ======================================== */
+    function animateTableRows() {
+      const rows = slides[4].querySelectorAll('tbody tr');
+      rows.forEach((row, i) => {
+        const fromLeft = i % 2 === 0;
+        row.style.opacity = '0';
+        row.style.transform = fromLeft ? 'translateX(-40px)' : 'translateX(40px)';
+        row.style.transition = 'none';
+
+        setTimeout(() => {
+          row.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          row.style.opacity = '1';
+          row.style.transform = 'translateX(0)';
+        }, 150 * (i + 1));
+      });
+    }
+
+    /* ========================================
+       SUBAGENT TREE — Slide 9
+       ======================================== */
+    function animateSubagentTree() {
+      const slide = slides[9];
+
+      // Main agent card scales up first
+      const mainCard = slide.querySelector('.card.purple-border');
+      if (mainCard) {
+        mainCard.style.transition = 'none';
+        mainCard.style.opacity = '0';
+        mainCard.style.transform = 'scale(0.7)';
+        void mainCard.offsetWidth;
+        mainCard.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        mainCard.style.opacity = '1';
+        mainCard.style.transform = 'scale(1)';
+        mainCard.classList.add('tree-parent-visible');
+      }
+
+      // Arrow characters fade in after 400ms
+      const arrowDiv = [...slide.querySelectorAll('div')].find(d =>
+        d.innerHTML.includes('8595') && d.children.length === 0
+      );
+      if (arrowDiv) {
+        arrowDiv.style.opacity = '0';
+        arrowDiv.style.transition = 'none';
+        setTimeout(() => {
+          arrowDiv.style.transition = 'opacity 0.4s ease';
+          arrowDiv.style.opacity = '1';
+        }, 400);
+      }
+
+      // Three child cards pop in after 700ms with 150ms stagger
+      const childCards = slide.querySelectorAll('.three-column .card');
+      childCards.forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.5)';
+        card.style.transition = 'none';
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }, 700 + (i * 150));
+      });
+    }
+
+    /* ========================================
+       ARCHITECTURE BUILD-UP — Slide 12
+       ======================================== */
+    function animateArchitecture() {
+      const slide = slides[12];
+      const diagram = slide.querySelector('.architecture-diagram');
+      if (!diagram) return;
+
+      // 1. Outer purple card fades in first
+      const outerCard = diagram.querySelector(':scope > .card');
+      if (outerCard) {
+        outerCard.style.opacity = '0';
+        outerCard.style.transition = 'none';
+        void outerCard.offsetWidth;
+        outerCard.style.transition = 'opacity 0.5s ease';
+        outerCard.style.opacity = '1';
+      }
+
+      // 2. Inner blue agent card (300ms)
+      const innerCard = diagram.querySelector('.card.blue-border');
+      if (innerCard) {
+        innerCard.style.opacity = '0';
+        innerCard.style.transition = 'none';
+        setTimeout(() => {
+          innerCard.style.transition = 'opacity 0.4s ease';
+          innerCard.style.opacity = '1';
+        }, 300);
+      }
+
+      // 3. Badges appear (500ms)
+      const badges = diagram.querySelectorAll('.badge');
+      badges.forEach(b => { b.style.opacity = '0'; b.style.transition = 'none'; });
+      setTimeout(() => {
+        badges.forEach(b => {
+          b.style.transition = 'opacity 0.3s ease';
+          b.style.opacity = '1';
+        });
+      }, 500);
+
+      // 4. Subagent cards inside blue card (700ms)
+      const subagentCards = innerCard ? innerCard.querySelectorAll('.card.green-border') : [];
+      subagentCards.forEach(c => {
+        c.style.opacity = '0';
+        c.style.transform = 'scale(0.8)';
+        c.style.transition = 'none';
+      });
+      setTimeout(() => {
+        subagentCards.forEach((c, i) => {
+          setTimeout(() => {
+            c.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+            c.style.opacity = '1';
+            c.style.transform = 'scale(1)';
+          }, i * 100);
+        });
+      }, 700);
+
+      // 5. Bottom three-column cards slide up (900ms)
+      const bottomCols = diagram.querySelectorAll('.three-column .card');
+      bottomCols.forEach(c => {
+        c.style.opacity = '0';
+        c.style.transform = 'translateY(30px)';
+        c.style.transition = 'none';
+      });
+      setTimeout(() => {
+        bottomCols.forEach((c, i) => {
+          setTimeout(() => {
+            c.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            c.style.opacity = '1';
+            c.style.transform = 'translateY(0)';
+          }, i * 120);
+        });
+      }, 900);
+    }
+
+    /* ========================================
+       CORE NAVIGATION
+       ======================================== */
     function goTo(n) {
-      current = Math.max(0, Math.min(n, total - 1));
+      n = Math.max(0, Math.min(n, total - 1));
+      if (n === current) return;
+
+      const prev = current;
+
+      // Cleanup previous slide
+      if (prev >= 0) cleanupSlide(prev);
+
+      current = n;
       slides.forEach(s => s.classList.remove('active'));
       slides[current].classList.add('active');
       slides[current].scrollIntoView({ behavior: 'smooth' });
       progressFill.style.width = ((current + 1) / total) * 100 + '%';
       slideCounter.textContent = (current + 1) + ' / ' + total;
       history.replaceState(null, '', '#slide-' + (current + 1));
+
+      // Animate the new slide
+      animateSlide(current);
     }
 
-    const match = location.hash.match(/^#slide-(\d+)$/);
-    goTo(match ? parseInt(match[1], 10) - 1 : 0);
-
+    /* ========================================
+       INPUT HANDLERS
+       ======================================== */
     document.addEventListener('keydown', e => {
       switch (e.key) {
         case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); goTo(current + 1); break;
@@ -990,6 +1574,12 @@ def deploy_staging(branch: str) -> str:
       else if (e.deltaY < 0) goTo(current - 1);
       wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 800);
     }, { passive: false });
+
+    /* ========================================
+       INIT — set initial slide from hash or 0
+       ======================================== */
+    const match = location.hash.match(/^#slide-(\d+)$/);
+    goTo(match ? parseInt(match[1], 10) - 1 : 0);
   });
   </script>
 </body>
